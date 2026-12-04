@@ -52,7 +52,7 @@
   "path": "https://creativecommons.org/licenses/by/4.0/deed.pt_BR"
  },
  "licenca_da_fonte": "Creative Commons Atribuição (CC BY), como informado no Portal Brasileiro de Dados Abertos",
- "conferido_em": "2026-11-09",
+ "conferido_em": "2026-12-04",
  "colunas": [
   {
    "name": "codigo_ibge",
@@ -2067,7 +2067,7 @@
    "periodo": "2025-T3",
    "tipo": "trimestre",
    "versao": 1,
-   "situacao": "preliminar",
+   "situacao": "consolidado",
    "consolida_em": "2026-11-30",
    "coletado_em": "2026-11-08",
    "niveis": [
@@ -2075,8 +2075,8 @@
     "uf"
    ],
    "ficha": "2025-T3/datapackage.json",
-   "hash": "sha256:095bbc70678e7c8ee622109d03b9a69b026acb71e05e76472339b5a783ed3599",
-   "bytes": 13891,
+   "hash": "sha256:a840b3544e32dae2c4bef7cbe4dcd89d04fb76a97465c780fb912f67d3f83a27",
+   "bytes": 13925,
    "versoes_antigas": [],
    "sem_dado": [
     "acessos_2m_a_34m",
@@ -2127,19 +2127,26 @@
   {
    "periodo": "2026-T2",
    "tipo": "trimestre",
-   "versao": 1,
+   "versao": 2,
    "situacao": "preliminar",
    "consolida_em": "2027-08-31",
-   "coletado_em": "2026-11-08",
+   "coletado_em": "2026-12-04",
    "niveis": [
     "brasil",
     "uf",
     "municipio"
    ],
    "ficha": "2026-T2/datapackage.json",
-   "hash": "sha256:bef98caabdc9dafcd8fe22dc8c2aa62c4e7a2419685fac0ea768dc38c244decc",
-   "bytes": 390594,
-   "versoes_antigas": [],
+   "hash": "sha256:e12de6f57d7c7b58f57ee5f1280824ea670f76b99169d9560ad391a46b28fb6d",
+   "bytes": 397022,
+   "versoes_antigas": [
+    {
+     "versao": 1,
+     "ficha": "2026-T2/versoes/v1/datapackage.json",
+     "hash": "sha256:bef98caabdc9dafcd8fe22dc8c2aa62c4e7a2419685fac0ea768dc38c244decc",
+     "bytes": 14408
+    }
+   ],
    "sem_dado": [
     "acessos_2m_a_34m"
    ]
@@ -2147,19 +2154,26 @@
   {
    "periodo": "2026-T3",
    "tipo": "trimestre",
-   "versao": 1,
+   "versao": 2,
    "situacao": "preliminar",
    "consolida_em": "2027-11-30",
-   "coletado_em": "2026-11-08",
+   "coletado_em": "2026-12-04",
    "niveis": [
     "brasil",
     "uf",
     "municipio"
    ],
    "ficha": "2026-T3/datapackage.json",
-   "hash": "sha256:d4283b1797bc347b6eaa2d63e90700f474f2c08fc1e73c458c1ee4e5f8d003d8",
-   "bytes": 389467,
-   "versoes_antigas": [],
+   "hash": "sha256:271d9fa916a86f876efc9ab94993a19552fc5324a81f2095cdb4f465989b98d9",
+   "bytes": 397125,
+   "versoes_antigas": [
+    {
+     "versao": 1,
+     "ficha": "2026-T3/versoes/v1/datapackage.json",
+     "hash": "sha256:d4283b1797bc347b6eaa2d63e90700f474f2c08fc1e73c458c1ee4e5f8d003d8",
+     "bytes": 14408
+    }
+   ],
    "sem_dado": [
     "acessos_2m_a_34m"
    ]
@@ -2167,8 +2181,8 @@
  ],
  "estado_da_fonte": {
   "arquivo": "acessos_banda_larga_fixa.zip",
-  "tamanho": 1074819318,
-  "modificado": "Wed, 04 Nov 2026 10:32:22 GMT",
+  "tamanho": 1087144449,
+  "modificado": "Wed, 02 Dec 2026 10:34:50 GMT",
   "membros": {
    "Acessos_Banda_Larga_Fixa_2007-2010.csv": {
     "crc": "25902606",
@@ -2281,19 +2295,19 @@
     "data": "2026-07-02"
    },
    "Acessos_Banda_Larga_Fixa_2026.csv": {
-    "crc": "6ae6551e",
-    "tamanho": 926790600,
-    "data": "2026-11-03"
+    "crc": "1a87a6b9",
+    "tamanho": 1033435679,
+    "data": "2026-11-30"
    },
    "Acessos_Banda_Larga_Fixa_2026_Colunas.csv": {
-    "crc": "33b1d3ab",
-    "tamanho": 147608246,
-    "data": "2026-11-03"
+    "crc": "4dae9790",
+    "tamanho": 154723800,
+    "data": "2026-11-30"
    },
    "Acessos_Banda_Larga_Fixa_Total.csv": {
-    "crc": "0f708ffb",
-    "tamanho": 3549,
-    "data": "2026-11-03"
+    "crc": "43b83315",
+    "tamanho": 3567,
+    "data": "2026-11-30"
    },
    "Densidades.pdf": {
     "crc": "9506c276",
@@ -2301,9 +2315,9 @@
     "data": "2020-07-21"
    },
    "Densidade_Banda_Larga_Fixa.csv": {
-    "crc": "754cb67e",
-    "tamanho": 71305379,
-    "data": "2026-11-03"
+    "crc": "f4b5dcf0",
+    "tamanho": 71635444,
+    "data": "2026-11-30"
    }
   }
  }

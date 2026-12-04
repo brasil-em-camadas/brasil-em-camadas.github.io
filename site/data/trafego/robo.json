@@ -1,1 +1,1 @@
-{"rodou_em":"2026-11-03T17:16:14Z","passos":{"catalogo":"ok","arquivos":"ok","pracas":"ok, 228 praças (220 com volume; 5 com dado que não fecha)"}}
+{"rodou_em":"2026-12-04T07:10:05Z","passos":{"pracas":"falhou (ficaram os arquivos anteriores): o catálogo da ANTT não respondeu em JSON (246 bytes): <html><head><title>Request Rejected</title></head><body>The requested URL was rejected. Please consult wit"}}

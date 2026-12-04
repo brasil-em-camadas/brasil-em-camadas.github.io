@@ -121,7 +121,7 @@
     "2026-T3"
    ],
    "mais_recente": "2026-T3",
-   "conferido_em": "2026-11-09"
+   "conferido_em": "2026-12-04"
   },
   {
    "id": "comercio-exterior-mdic",
@@ -286,7 +286,7 @@
     "2026-T3"
    ],
    "mais_recente": "2026-T3",
-   "conferido_em": "2026-11-17"
+   "conferido_em": "2026-12-04"
   },
   {
    "id": "lavouras-ibge",
@@ -355,7 +355,7 @@
    ],
    "trimestres": [],
    "mais_recente": "2025",
-   "conferido_em": "2026-11-09"
+   "conferido_em": "2026-12-04"
   },
   {
    "id": "velocidade-celular-anatel",
@@ -373,7 +373,7 @@
     "2026-T2"
    ],
    "mais_recente": "2026-T2",
-   "conferido_em": "2026-11-09"
+   "conferido_em": "2026-12-04"
   }
  ]
 }
