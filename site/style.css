@@ -467,3 +467,10 @@ canvas.fundo-vivo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;point
 .comex-leg .comex-fluxo{display:inline-flex;gap:4px}
 .comex-fluxo .back{padding:2px 9px;font-size:.76rem}
 .comex-fluxo .back[aria-pressed="true"]{color:var(--night);background:var(--accent);border-color:var(--accent)}
+/* acesso às páginas de texto no topo dos dois mapas (pedido do Edu em 05/12/2026): botões pequenos, à direita do título;
+   o filtro dos ministérios continua embaixo, à direita */
+.paginas-topo{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;align-items:center}
+.paginas-topo a{font:500 .8rem var(--f-body);color:var(--ink);text-decoration:none;padding:4px 12px;border-radius:999px;
+  border:1px solid rgba(242,192,105,.45);background:rgba(242,192,105,.06);white-space:nowrap;transition:background .2s,border-color .2s}
+.paginas-topo a:hover,.paginas-topo a:focus-visible{background:rgba(242,192,105,.18);border-color:var(--accent)}
+@media (max-width:900px){.paginas-topo{margin-left:0;width:100%}.paginas-topo a{font-size:.78rem;padding:4px 10px}}

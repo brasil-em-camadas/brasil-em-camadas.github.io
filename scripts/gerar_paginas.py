@@ -35,8 +35,8 @@ PREVIA = False
 # sem link no menu das outras páginas). Aprovadas pelo Edu em 09/11/2026: False.
 PREVIA_ESTADOS = False
 
-VERSAO_ESTILO = "55"     # style.css (o mesmo número do mapa)
-VERSAO_PAGINAS = "2"     # paginas/paginas.css e paginas/paginas.js
+VERSAO_ESTILO = "56"     # style.css (o mesmo número do mapa)
+VERSAO_PAGINAS = "3"     # paginas/paginas.css e paginas/paginas.js
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 MESES_LONGOS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro",
                 "novembro", "dezembro"]
@@ -102,14 +102,41 @@ def links(urls):
 
 # ---------- moldura comum ----------
 
+def _moedas():
+    """As quatro moedas de ouro caindo do botão "Apoie este projeto" (a mesma figura do MOEDAS do site/icones.js)."""
+    estrela = "M0.00 -3.70L0.94 -1.29L3.52 -1.14L1.52 0.49L2.17 2.99L0.00 1.60L-2.17 2.99L-1.52 0.49L-3.52 -1.14L-0.94 -1.29z"
+    def n(v):
+        return f"{v:.10g}"
+    def moeda(x, y, r, a, s):
+        g = 1.3 + 2.2 * (1 - s)
+        return (f'<g transform="translate({n(x)} {n(y)}) rotate({n(a)})">'
+                f'<rect x="{n(-r)}" y="0" width="{n(2 * r)}" height="{n(g)}" fill="#7a4806"/><ellipse cy="{n(g)}" rx="{n(r)}" ry="{n(r * s)}" fill="#7a4806"/>'
+                f'<g transform="scale(1 {n(s)})"><circle r="{n(r)}" fill="#e3a12a"/><circle r="{n(r * 0.84)}" fill="#f8cd5b"/>'
+                f'<circle r="{n(r * 0.66)}" fill="none" stroke="#c4861c" stroke-width="1"/><path d="{estrela}" fill="#d9952a" transform="scale({n(r / 8.6)})"/>'
+                f'<path d="M{n(-r * 0.7)} {n(-r * 0.34)}a{n(r * 0.78)} {n(r * 0.78)} 0 0 1 {n(r * 0.47)} {n(-r * 0.44)}" fill="none" stroke="#fff6d2" '
+                f'stroke-width="1.3" stroke-linecap="round"/></g></g>')
+    return ('<svg class="moedas" viewBox="0 0 66 30" aria-hidden="true">'
+            + "".join(moeda(*m) for m in ((9, 19, 7.6, -12, 1), (24.5, 9.5, 7.2, 24, 0.55), (39.5, 20, 7.4, -8, 0.85), (56, 8, 6.8, -32, 0.42)))
+            + "</svg>")
+
+
+MOEDAS = _moedas()
+
+
 def moldura(prof, titulo, descricao, corpo, atual, F, jsonld=None, previa=None):
     previa_pg = PREVIA if previa is None else previa
     r = "../" * prof
-    nav = [("", "Mapa", None), ("dados/", "Dados para baixar", "dados"), ("metodologia/", "Metodologia e fontes", "metodologia")]
+    nav = [("dados/", "Dados para baixar", "dados"), ("metodologia/", "Metodologia e fontes", "metodologia")]
     if not PREVIA_ESTADOS or atual == "estados":
-        nav.insert(1, ("estados/", "Estados", "estados"))
+        nav.insert(0, ("estados/", "Estados", "estados"))
+    # "Abrir o mapa" em destaque, no fim do menu (pedido do Edu em 05/12/2026: quem chega por uma página de texto vai ao mapa)
+    links = "".join(f'<a href="{r}{h}"{" aria-current=" + chr(34) + "page" + chr(34) if a == atual else ""}>{t}</a>' for h, t, a in nav)
+    links += f'<a class="pg-ir-mapa" href="{r}">Abrir o mapa</a>'
     ap = F.get("apoio") or {}
-    apoio = (f' · <a href="{e(ap["link"])}" rel="noopener">{e(ap.get("texto", "Apoie este projeto"))}</a>'
+    # o mesmo botão do mapa (retangular, com as moedas), no rodapé (pedido do Edu em 05/12/2026)
+    nota = f'<span class="note">{e(ap["nota"])}</span>' if ap.get("nota") else ""
+    apoio = (f'<div class="pg-apoio"><a class="apoiar" href="{e(ap["link"])}" target="_blank" rel="noopener">'
+             f'<span>{e(ap.get("texto", "Apoie este projeto"))}</span>{MOEDAS}</a>{nota}</div>'
              if ap.get("link") else "")
     previa = ('<p class="pg-previa">Página em prévia: ainda fora dos buscadores, aguardando aprovação.</p>' if previa_pg else "")
     return f"""<!doctype html>
@@ -145,13 +172,14 @@ def moldura(prof, titulo, descricao, corpo, atual, F, jsonld=None, previa=None):
 <body class="pg">
 <header class="pg-topo">
   <a class="pg-marca" href="{r}">Brasil em Camadas</a>
-  <nav class="pg-nav" aria-label="Páginas do site">{"".join(f'<a href="{r}{h}"{" aria-current=" + chr(34) + "page" + chr(34) if a == atual else ""}>{t}</a>' for h, t, a in nav)}</nav>
+  <nav class="pg-nav" aria-label="Páginas do site">{links}</nav>
 </header>
 <main class="pg-main">
 {previa}{corpo}
 </main>
 <footer class="pg-rodape">
-  <p><b>Brasil em Camadas</b> · mapa do Brasil com dados verificáveis: cada número com a fonte, a data e o nível de confiança.{apoio}</p>
+  {apoio}
+  <p><b>Brasil em Camadas</b> · mapa do Brasil com dados verificáveis: cada número com a fonte, a data e o nível de confiança.</p>
   <p>Privacidade: o site não usa cookies nem anúncios, e as visitas são contadas de forma anônima pelo GoatCounter, sem identificar ninguém.</p>
 </footer>
 <script src="{r}paginas/paginas.js?v={VERSAO_PAGINAS}" defer></script>
@@ -839,7 +867,7 @@ def pagina_estados(ests, F, pop):
                               f'<span>{e(x["sigla"])} · {e(num(pop.get(x["sigla"])))} habitantes (Censo 2022)</span></a>' for x in xs)
             grupos.append(f'<h3 class="pg-grupo">{e(reg)}</h3><div class="pg-cartoes">{cartoes}</div>')
     corpo = f"""<h1>Estados em números</h1>
-<p class="pg-lede">Uma página para cada estado e para o Distrito Federal, com os números que pintam o mapa: população, produção agrícola, rebanhos, energia, petróleo, celular e internet, indústria de defesa e eletropostos. Cada número com a fonte, a data, o nível de confiança e a posição entre os estados. As páginas se refazem a cada publicação, com os dados que os robôs do site buscam todo mês.</p>
+<p class="pg-lede">Uma página para cada estado e para o Distrito Federal, com os números que pintam o mapa: população, produção agrícola, rebanhos, energia, petróleo, celular e internet, indústria de defesa, eletropostos e comércio exterior. Cada número com a fonte, a data, o nível de confiança e a posição entre os estados. As páginas se refazem a cada publicação, com os dados que os robôs do site buscam todo mês.</p>
 <section aria-labelledby="t-est">
   <h2 id="t-est">Por região</h2>
   {"".join(grupos)}
