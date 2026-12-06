@@ -768,10 +768,10 @@ const FOGUETE = `<path class="chama" d="M10 27.2Q12 34 14 27.2z" fill="#ffc45a"/
   }
   if (TESTE) {
     addEventListener("resize", () => requestAnimationFrame(barraCurva));
-    /* o selo "Dados atualizados" (que chega depois) vai para a 2ª linha, junto dos botões das páginas: sobra espaço
-       para os ministérios na 1ª */
+    /* o selo "Dados atualizados" (que chega depois) vai para a 2ª linha, antes dos botões das páginas (pedido do Edu em
+       06/12/2026): sobra espaço para os ministérios na 1ª */
     const brand = document.querySelector(".brand"), pags = document.querySelector(".paginas-topo");
-    const moverSelo = () => { const s = brand.querySelector(".selo-dados"); if (s && pags) { pags.append(s); barraCurva(); } };
+    const moverSelo = () => { const s = brand.querySelector(".selo-dados"); if (s && pags) { pags.prepend(s); barraCurva(); } };
     new MutationObserver(moverSelo).observe(brand, { childList: true }); moverSelo();
   }
   /* enquadramento pelo continente: cada estado traz a "caixa" sem as ilhas oceânicas (Fernando de Noronha, Trindade),

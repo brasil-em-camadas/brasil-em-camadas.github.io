@@ -125,6 +125,5 @@ body.pg{min-height:100vh;display:flex;flex-direction:column}
 .pg-nav a.pg-ir-mapa:hover,.pg-nav a.pg-ir-mapa:focus-visible{color:var(--night);background:#ffd27a;border-color:#ffd27a}
 .pg-apoio{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:1040px;margin:0 auto 18px;padding:0 max(22px,env(safe-area-inset-left,0px))}
 .pg-apoio .apoiar{color:var(--ink)!important}
-.pg-apoio .apoiar:hover,.pg-apoio .apoiar:focus-visible{background:rgba(230,180,80,.17);border-color:var(--accent);color:var(--ink)!important}
 .pg-apoio .note{font-size:.78rem;opacity:.8}
 @media (max-width:640px){.pg-apoio .apoiar{min-width:0;width:100%}}

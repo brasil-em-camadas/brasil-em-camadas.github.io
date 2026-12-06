@@ -500,13 +500,18 @@ canvas.fundo-vivo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;point
   html.teste .mins{gap:4px 12px}
   html.teste .unfold{top:calc(var(--head-dir,var(--head,96px)) + 12px)}
 }
-html.teste .apoiar,html.teste.fundo .apoiar{
+/* botão "Apoie este projeto" em azul metálico (aprovado pelo Edu em 06/12/2026; mapa, versão leve e páginas de texto):
+   degradê de azul com brilho em cima e um reflexo que passa ao apontar o mouse */
+.apoiar,.fundo .apoiar,.pg-apoio .apoiar{
   background:linear-gradient(180deg,#3c7387 0%,#1d5466 22%,#123c4a 50%,#0c2e3a 78%,#1a4c5d 100%);
-  border-color:rgba(242,192,105,.9);
+  border-color:rgba(242,192,105,.9);color:var(--ink);
   box-shadow:inset 0 1px 0 rgba(220,245,255,.35),inset 0 -1px 0 rgba(0,0,0,.45),0 3px 10px rgba(0,0,0,.45);
   text-shadow:0 1px 1px rgba(0,0,0,.55);position:relative;overflow:hidden}
-html.teste .apoiar::after{content:"";position:absolute;inset:0;pointer-events:none;
+.apoiar::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%);transform:translateX(-60%);transition:transform .7s}
-html.teste .apoiar:hover::after,html.teste .apoiar:focus-visible::after{transform:translateX(60%)}
-html.teste .foot .apoiar:hover,html.teste.fundo .foot .apoiar:hover{background:linear-gradient(180deg,#4a879c 0%,#245f72 22%,#164656 50%,#0f3644 78%,#205a6d 100%);border-color:var(--accent)}
-@media (prefers-reduced-motion:reduce){html.teste .apoiar::after{transition:none}}
+.apoiar:hover::after,.apoiar:focus-visible::after{transform:translateX(60%)}
+.apoiar:hover,.apoiar:focus-visible,.foot .apoiar:hover,.foot .apoiar:focus-visible,.fundo .foot .apoiar:hover,.fundo .foot .apoiar:focus-visible,
+.pg-apoio .apoiar:hover,.pg-apoio .apoiar:focus-visible{
+  background:linear-gradient(180deg,#4a879c 0%,#245f72 22%,#164656 50%,#0f3644 78%,#205a6d 100%);border-color:var(--accent);color:var(--ink)}
+.apoiar>span,.apoiar .moedas{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.apoiar::after{transition:none}}
