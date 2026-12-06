@@ -577,15 +577,27 @@ function rewind(f) {
   const abas = document.createElement("div"); abas.className = "abas"; abas.setAttribute("role", "tablist"); abas.setAttribute("aria-label", "Painel");
   abas.innerHTML = `<button role="tab" data-aba="mapa">Mapa</button><button role="tab" data-aba="ficha">Ficha · Brasil</button>`;
   document.getElementById("ficha").before(abas);
-  abas.querySelectorAll("button").forEach(b => b.onclick = () => aba(b.dataset.aba));
+  abas.querySelectorAll("button[data-aba]").forEach(b => b.onclick = () => aba(b.dataset.aba));
   aba("mapa");
+  /* botão de fixar a aba "Mapa" (pedido do Edu em 05/12/2026): fixado, escolher um estado não troca o painel para a Ficha;
+     a aba da Ficha pisca para avisar que mudou. Guardado no navegador (bec-fixar) */
+  let fixarMapa = false;
+  try { fixarMapa = localStorage.getItem("bec-fixar") === "1"; } catch (e) {}
+  abas.insertAdjacentHTML("beforeend", `<button class="fixar" type="button" aria-pressed="${fixarMapa}" title="Fixar a aba Mapa: ao escolher um estado, o painel continua no Mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4v2h-5v6l-1 1-1-1v-6H5v-2l4-4z"/></svg><span class="sr">Fixar a aba Mapa</span></button>`);
+  const pino = abas.querySelector(".fixar");
+  pino.onclick = () => { fixarMapa = !fixarMapa; pino.setAttribute("aria-pressed", fixarMapa);
+    try { localStorage.setItem("bec-fixar", fixarMapa ? "1" : "0"); } catch (e) {} };
+  function abaEstado() {
+    if (!fixarMapa) { aba("ficha"); return; }
+    const b = abas.querySelector('[data-aba="ficha"]'); b.classList.remove("piscar"); void b.offsetWidth; b.classList.add("piscar");
+  }
   if (TESTE) document.querySelector(".brand").insertAdjacentHTML("beforeend",
     `<a class="selo-teste" href="${location.pathname}" title="Versão de teste. Clique para abrir o site normal, sem as mudanças">Teste</a>`);
   /* selo com a data da última atualização dos robôs (icones.js; diretriz God's Eye View) */
   seloDados("../data/");
   function aba(nome) {
     dock.dataset.aba = nome;
-    abas.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.aba === nome));
+    abas.querySelectorAll("button[data-aba]").forEach(b => b.setAttribute("aria-selected", b.dataset.aba === nome));
     dock.scrollTop = 0;
   }
   try { if (innerWidth > 900 && localStorage.getItem("bec-painel") === "recolhido") { dock.hidden = true; unfold.hidden = false; } } catch (e) {}
@@ -714,7 +726,7 @@ function rewind(f) {
   }
   function select(s) {
     if (sel === s) { reset(); return; }
-    sel = s; aba("ficha");
+    sel = s; abaEstado();
     /* escolher um estado com a pintura Rebanho (ou uma das lavouras) liga os ícones dos municípios dele */
     camadasDa(paint).filter(l => AUTO_ESTADO.has(l.id)).forEach(l => { if (!l.on) { l.on = true; l.dono = paint; } });
     autoEstado(LAYERS, sel);

@@ -474,3 +474,13 @@ canvas.fundo-vivo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;point
   border:1px solid rgba(242,192,105,.45);background:rgba(242,192,105,.06);white-space:nowrap;transition:background .2s,border-color .2s}
 .paginas-topo a:hover,.paginas-topo a:focus-visible{background:rgba(242,192,105,.18);border-color:var(--accent)}
 @media (max-width:900px){.paginas-topo{margin-left:0;width:100%}.paginas-topo a{font-size:.78rem;padding:4px 10px}}
+/* fixar a aba "Mapa" do painel (pedido do Edu em 05/12/2026): pino no fim das abas; fixado, fica dourado */
+.abas{align-items:center}
+.abas .fixar{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;margin-left:2px;color:var(--muted)}
+.abas .fixar svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transform:rotate(30deg);transition:transform .2s}
+.abas .fixar[aria-pressed="true"]{color:var(--accent);box-shadow:inset 0 0 0 1px rgba(242,192,105,.6)}
+.abas .fixar[aria-pressed="true"] svg{fill:currentColor;transform:none}
+.abas .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes piscar-aba{0%,100%{box-shadow:none}30%,70%{box-shadow:0 0 0 2px var(--accent)}}
+.abas button.piscar{animation:piscar-aba 1.2s ease-in-out 1}
+@media (prefers-reduced-motion:reduce){.abas button.piscar{animation:none;text-decoration:underline}}
