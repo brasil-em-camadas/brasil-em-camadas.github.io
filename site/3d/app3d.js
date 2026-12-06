@@ -830,6 +830,7 @@ const FOGUETE = `<path class="chama" d="M10 27.2Q12 34 14 27.2z" fill="#ffc45a"/
   function letra(d) {
     ie = Math.max(0, Math.min(ESC.length - 1, ie + d));
     conteudo.style.zoom = ESC[ie];
+    conteudo.style.setProperty("--dp", (18 / ESC[ie]) + "px"); // a divisória das camadas atravessa o recuo do painel (18px) mesmo com zoom
     document.getElementById("menos").disabled = ie === 0; document.getElementById("mais").disabled = ie === ESC.length - 1;
     try { localStorage.setItem("bec-letra", ESC[ie]); } catch (e) {}
   }
