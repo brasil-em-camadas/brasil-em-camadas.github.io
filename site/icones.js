@@ -398,3 +398,99 @@ async function seloDados(base) {
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
 })();
+
+/* Ajuda e Reportar (pedido do Edu em 06/12/2026). Dois botões no fim da linha das páginas (Estados · Dados · Metodologia),
+   nos dois mapas. "Ajuda" abre uma janela com o uso do site em linguagem simples (itens que só existem num dos mapas
+   aparecem só nele); cada abertura conta no GoatCounter como o evento "ajuda-aberta", para ver se vale fazer um passeio
+   guiado. "Reportar" abre o formulário do Google na conta do projeto, já com onde a pessoa estava e o aparelho
+   (preenchidos no link; a pessoa vê e pode apagar); evento "reportar-clicado". Nada do que é enviado volta ao site.
+   Ao mudar ou criar uma função do site, atualizar o texto desta ajuda */
+const FORM_REPORTE = "https://docs.google.com/forms/d/e/1FAIpQLScIevS5FP2NwEypZqVvFxC_Ov6NGapIM7_HeAWaC7xpYrkQAg/viewform";
+const CAMPOS_REPORTE = { onde: "entry.131081640", aparelho: "entry.146353357" };
+(function ajudaReportar() {
+  const contar = (path, title) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
+  const leve = !!document.querySelector(".brand .eyebrow") || location.pathname.includes("/2d");
+  const txt = s => (s && s.textContent || "").replace(/\s+/g, " ").trim();
+  function onde() {
+    const q = s => document.querySelector(s);
+    const ligadas = [...document.querySelectorAll('#layers input[type=checkbox]:checked')].map(i => i.id.replace(/^ly-/, ""));
+    const dock = q(".dock");
+    return [leve ? "Versão leve" : "Globo", txt(q("#where")),
+      "ministério: " + (txt(q('#mins [aria-pressed="true"]')) || "?"),
+      "pintura: " + (txt(q('#paint [aria-pressed="true"]')) || "?"),
+      "aba: " + (dock && dock.dataset.aba || "?"),
+      "camadas ligadas: " + (ligadas.join(", ") || "nenhuma")].join(" · ").slice(0, 600);
+  }
+  function aparelho() {
+    const n = navigator, dock = document.querySelector(".dock");
+    let letra = ""; try { letra = localStorage.getItem("bec-letra") || ""; } catch (e) {}
+    return [n.userAgent,
+      `tela ${screen.width}x${screen.height}`, `janela ${innerWidth}x${innerHeight}`, `densidade ${devicePixelRatio}`,
+      `toque ${n.maxTouchPoints > 0 ? "sim" : "não"}`, `idioma ${n.language}`,
+      `painel ${dock ? (dock.hidden ? "recolhido" : dock.offsetWidth + "px") : "?"}`, letra && `letra ${letra}`,
+      !leve && `globo carregou: ${window.MAPA_PRONTO === true ? "sim" : "não"}`].filter(Boolean).join(" · ").slice(0, 900);
+  }
+  const linkReporte = () => `${FORM_REPORTE}?usp=pp_url&${CAMPOS_REPORTE.onde}=${encodeURIComponent(onde())}&${CAMPOS_REPORTE.aparelho}=${encodeURIComponent(aparelho())}`;
+  const tem = s => !!document.querySelector(s);
+  const outra = leve ? `Esta é a versão leve; a versão completa, com o globo, o relevo e as luzes, está na <a href="../">página principal</a>.`
+    : `Se o globo ficar lento no seu aparelho, use a <a href="2d/">versão leve</a>.`;
+  const SECOES = [
+    ["Mexer no mapa", [
+      leve ? "Arraste para mover o mapa. Use a rodinha do mouse para aproximar e afastar (no celular, abra ou feche dois dedos)."
+           : "Arraste para girar o globo. Use a rodinha do mouse para aproximar e afastar (no celular, abra ou feche dois dedos). Para inclinar, segure o botão direito do mouse e arraste.",
+      "<b>Centralizar</b> volta o mapa para a posição do começo.",
+      tem("#modo3d") && "<b>Relevo 3D</b> mostra as montanhas em altura e inclina o mapa.",
+      tem("#luzes") && "<b>Luzes à noite</b>: <b>População</b> mostra onde as pessoas moram; <b>Iluminação noturna</b> mostra as luzes das cidades vistas do espaço."]],
+    ["Ver um estado", [
+      "Clique num estado: o painel (à direita; no celular, embaixo do mapa) mostra a <b>Ficha</b>, com os números dele. Para voltar ao país todo, clique em <b>Voltar ao Brasil</b>.",
+      "O <b>pino</b> ao lado das abas <b>Mapa</b> e <b>Ficha</b> prende o painel na aba Mapa: assim, clicar num estado não troca a aba sozinho."]],
+    ["Escolher o assunto", [
+      "Na barra de cima, os <b>ministérios</b> separam os assuntos por área do governo (Transportes, Agricultura…). <b>Todos</b> mostra tudo.",
+      "<b>Pintar estados por</b>: cada botão pinta os estados conforme um número, como a população. A legenda, embaixo do mapa, diz o que cada cor quer dizer."]],
+    ["Camadas", [
+      "Marque ou desmarque uma camada para mostrar ou esconder no mapa (rodovias, portos, usinas…). O botão <b>Ligar todas</b> (ou <b>Desligar todas</b>) muda todas de uma vez.",
+      "O selo colorido de cada camada (por exemplo, <b>Oficial · API</b>) diz quanto dá para confiar no dado. A explicação de cada nível fica no fim da página, em <b>Níveis de confiança</b>.",
+      "<b>Textos curtos</b> mostra só o começo do texto de cada camada; clique no texto para ler tudo.",
+      "<b>Legenda no mapa</b> mostra ou esconde a legenda em cima do mapa."]],
+    ["O painel", [
+      "<b>Recolher</b> esconde o painel para ver só o mapa; <b>Mostrar painel</b> traz de volta.",
+      tem("#mais") && "<b>A−</b> e <b>A+</b> diminuem ou aumentam as letras do painel.",
+      "No computador, arraste a borda esquerda do painel para deixá-lo mais largo ou mais estreito. Dois cliques na borda voltam ao tamanho normal."]],
+    ["Outras páginas", [
+      "<b>Estados</b>: os números de cada estado, em texto. <b>Dados para baixar</b>: as tabelas, para abrir no Excel. <b>Metodologia e fontes</b>: de onde vem cada dado e como as contas são feitas.",
+      "No fim desta página, <b>Sobre o mapa</b> lista todas as fontes.", outra]],
+    ["Achou um problema?", [
+      "Clique em <b>Reportar</b>: abre um formulário curto do Google. Ele já vem com a parte do site em que você estava e o tipo de aparelho, para ajudar a achar o problema; você pode apagar essas informações antes de enviar. Não escreva senhas nem documentos pessoais. Nada do que for enviado aparece no site."]]
+  ];
+  const iniciar = () => {
+    const nav = document.querySelector(".paginas-topo");
+    if (!nav) return;
+    nav.insertAdjacentHTML("beforeend", `<button type="button" class="pg-ajuda" id="ajuda-bt" aria-haspopup="dialog">Ajuda</button><a class="pg-reportar" id="reportar-bt" href="${FORM_REPORTE}" target="_blank" rel="noopener" title="Abre um formulário curto para contar um erro ou sugerir uma função">Reportar</a>`);
+    const rep = document.getElementById("reportar-bt");
+    const atualizar = () => { rep.href = linkReporte(); };
+    rep.addEventListener("pointerdown", atualizar); rep.addEventListener("focus", atualizar);
+    rep.addEventListener("click", () => { atualizar(); contar("reportar-clicado", "Reportar (clique)"); });
+    let dlg = null;
+    const abrir = () => {
+      if (!dlg) {
+        const corpo = SECOES.map(([h, itens]) => `<section><h3>${h}</h3><ul>${itens.filter(Boolean).map(i => `<li>${i}</li>`).join("")}</ul></section>`).join("");
+        document.body.insertAdjacentHTML("beforeend", `<dialog class="ajuda" id="ajuda" aria-labelledby="ajuda-tit">
+          <div class="ajuda-cab"><h2 id="ajuda-tit">Como usar o mapa</h2><button type="button" class="ajuda-fechar" aria-label="Fechar a ajuda">Fechar ✕</button></div>
+          <p class="ajuda-intro">O Brasil em Camadas mostra dados públicos sobre o Brasil num mapa. Cada número diz de onde veio, de quando é e quanto dá para confiar nele.</p>
+          <div class="ajuda-corpo">${corpo}</div>
+          <p class="ajuda-pe"><a class="pg-reportar" href="${FORM_REPORTE}" target="_blank" rel="noopener">Reportar um problema</a></p></dialog>`);
+        dlg = document.getElementById("ajuda");
+        dlg.querySelector(".ajuda-fechar").onclick = () => dlg.close();
+        dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+        const r2 = dlg.querySelector(".ajuda-pe a");
+        const at2 = () => { r2.href = linkReporte(); };
+        r2.addEventListener("pointerdown", at2); r2.addEventListener("focus", at2);
+        r2.addEventListener("click", () => { at2(); contar("reportar-clicado", "Reportar (clique)"); });
+      }
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+      contar("ajuda-aberta", "Ajuda (aberta)");
+    };
+    document.getElementById("ajuda-bt").onclick = abrir;
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
+})();

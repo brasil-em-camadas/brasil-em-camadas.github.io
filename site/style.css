@@ -543,3 +543,24 @@ canvas.fundo-vivo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;point
 .alca-painel:hover::after,.alca-painel:focus-visible::after,.alca-painel.ativa::after{background:var(--accent);opacity:1}
 .alca-painel[hidden]{display:none}
 body.arrastando-painel{cursor:ew-resize;user-select:none;-webkit-user-select:none}
+/* Ajuda e Reportar (icones.js, ajudaReportar; pedido do Edu em 06/12/2026) */
+.paginas-topo .pg-ajuda,.paginas-topo .pg-reportar{font:500 .8rem var(--f-body);color:var(--ink);text-decoration:none;padding:4px 12px;border-radius:999px;
+  border:1px solid rgba(120,190,215,.5);background:rgba(120,190,215,.08);white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s}
+.paginas-topo .pg-ajuda:hover,.paginas-topo .pg-ajuda:focus-visible,.paginas-topo .pg-reportar:hover,.paginas-topo .pg-reportar:focus-visible{background:rgba(120,190,215,.2);border-color:#78bed7}
+@media (max-width:900px){.paginas-topo .pg-ajuda,.paginas-topo .pg-reportar{font-size:.78rem;padding:4px 10px}}
+dialog.ajuda{width:min(660px,calc(100vw - 32px));max-height:min(82vh,760px);padding:0;border:1px solid var(--hair);border-radius:14px;
+  background:#0d1a20;color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.6);overflow:auto}
+dialog.ajuda::backdrop{background:rgba(3,8,12,.62)}
+.ajuda-cab{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 12px;background:#0d1a20;border-bottom:1px solid var(--hair)}
+.ajuda-cab h2{margin:0;font-size:.82rem}
+.ajuda-fechar{font:600 .84rem var(--f-body);color:var(--muted);background:none;border:1px solid var(--hair);border-radius:999px;padding:5px 12px;cursor:pointer}
+.ajuda-fechar:hover,.ajuda-fechar:focus-visible{color:var(--ink);border-color:var(--accent)}
+.ajuda-intro{margin:14px 20px 4px;font-size:.98rem;line-height:1.5}
+.ajuda-corpo{padding:0 20px 4px}
+.ajuda-corpo h3{font:600 1rem var(--f-body);color:var(--accent);margin:16px 0 6px}
+.ajuda-corpo ul{margin:0;padding-left:20px}
+.ajuda-corpo li{margin:0 0 7px;line-height:1.5;font-size:.95rem;color:var(--ink)}
+.ajuda-corpo a,.ajuda-intro a{color:var(--accent)}
+.ajuda-pe{margin:14px 20px 20px}
+.ajuda-pe .pg-reportar{display:inline-block;font:600 .9rem var(--f-body);color:var(--ink);text-decoration:none;padding:7px 16px;border-radius:999px;border:1px solid rgba(120,190,215,.5);background:rgba(120,190,215,.1)}
+.ajuda-pe .pg-reportar:hover,.ajuda-pe .pg-reportar:focus-visible{background:rgba(120,190,215,.22);border-color:#78bed7}
