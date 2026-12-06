@@ -743,8 +743,10 @@ const FOGUETE = `<path class="chama" d="M10 27.2Q12 34 14 27.2z" fill="#ffc45a"/
   const topo = () => largo() ? document.getElementById("top").offsetHeight : 0;
   const folga = () => largo() ? { top: topo() + 40, bottom: 40, left: 10, right: espacoPainel() + 110 } : { top: 20, bottom: 20, left: 12, right: 12 };
   function ajustarCabecalho() {
-    stage.style.setProperty("--head", (topo() + 4) + "px"); stage.style.setProperty("--dock-w", espacoPainel() + "px");
+    /* a barra com curva muda o arranjo do cabeçalho (2 linhas): primeiro ela, depois a medida da altura. Na ordem inversa,
+       a altura era medida antes e a linha "Brasil · 27 UFs" ficava atrás da barra ao abrir a página (achado do Edu em 06/12/2026) */
     barraCurva();
+    stage.style.setProperty("--head", (topo() + 4) + "px"); stage.style.setProperty("--dock-w", espacoPainel() + "px");
     requestAnimationFrame(afastarLegenda);
   }
   /* barra com curva (pedido do Edu em 06/12/2026; da versão de teste ao site normal no mesmo dia): ministérios na 1ª linha, à direita; os botões das páginas embaixo do
