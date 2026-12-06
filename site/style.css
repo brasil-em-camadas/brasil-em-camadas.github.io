@@ -527,7 +527,7 @@ canvas.fundo-vivo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;point
    A parte de baixo (botões e camadas) tem um tom próprio, de borda a borda do painel, e sobe numa aba em volta de
    "CAMADAS", com cantos curvos na base. "CAMADAS" e os botões ficam sempre centralizados. --div é o tom; --dp é o
    recuo do painel (.dock, 18px) que o fundo atravessa */
-.dock{--div:rgba(112,170,196,.085);--dp:18px}
+.dock{--div:rgba(255,255,255,.035);--dp:18px}
 .cab{flex-direction:column;align-items:center;gap:0;margin-top:20px}
 .cab h2{position:relative;margin:0;padding:9px 22px 7px;background:var(--div);border-radius:12px 12px 0 0;text-align:center}
 .cab h2::before,.cab h2::after{content:"";position:absolute;bottom:0;width:12px;height:12px;pointer-events:none}
@@ -535,3 +535,11 @@ canvas.fundo-vivo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;point
 .cab h2::after{left:100%;background:radial-gradient(circle at 100% 0,transparent 11.5px,var(--div) 12px)}
 .cab .cab-bt{justify-content:center;align-self:stretch;background:var(--div);margin:0 calc(-1 * var(--dp));padding:10px var(--dp) 12px}
 #layers{display:flow-root;background:var(--div);margin:0 calc(-1 * var(--dp)) -8px;padding:0 var(--dp) 12px;border-radius:0 0 14px 14px}
+/* alça para mudar a largura do painel (icones.js, larguraPainel; pedido do Edu em 06/12/2026): faixa invisível de 12 px
+   na borda esquerda do painel, com um traço que aparece ao apontar o mouse */
+.alca-painel{position:absolute;z-index:4;width:12px;cursor:ew-resize;touch-action:none;outline:none}
+.alca-painel::after{content:"";position:absolute;left:4px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:2px;
+  background:var(--hair);opacity:.6;transition:background .2s,opacity .2s}
+.alca-painel:hover::after,.alca-painel:focus-visible::after,.alca-painel.ativa::after{background:var(--accent);opacity:1}
+.alca-painel[hidden]{display:none}
+body.arrastando-painel{cursor:ew-resize;user-select:none;-webkit-user-select:none}

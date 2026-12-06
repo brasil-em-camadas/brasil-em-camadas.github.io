@@ -822,6 +822,8 @@ const FOGUETE = `<path class="chama" d="M10 27.2Q12 34 14 27.2z" fill="#ffc45a"/
     ajustarCabecalho(); limitarZoom(); sel ? verEstado(sel, 600) : verBrasil(600);
   }
   document.getElementById("fold").onclick = () => mostrarPainel(false);
+  /* largura do painel mudada pela alça (icones.js): refaz as medidas e reenquadra, como ao recolher e mostrar o painel */
+  addEventListener("bec-painel-largura", () => { ajustarCabecalho(); limitarZoom(); sel ? verEstado(sel, 600) : verBrasil(600); });
   unfold.onclick = () => mostrarPainel(true);
   try { if (largo() && localStorage.getItem("bec-painel") === "recolhido") { dock.hidden = true; unfold.hidden = false; } } catch (e) {}
   /* tamanho das letras do painel (A− / A+), lembrado entre visitas */

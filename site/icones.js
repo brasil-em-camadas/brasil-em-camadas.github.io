@@ -333,3 +333,68 @@ async function seloDados(base) {
   brand.insertAdjacentHTML("beforeend", `<span class="selo-dados" title="Última vez que o robô do site buscou os dados nos órgãos oficiais. Cada camada mostra a própria data no painel.">`
     + `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Dados atualizados em ${d}</span>`);
 }
+
+/* largura do painel da direita (pedido do Edu em 06/12/2026): uma alça na borda esquerda do painel; arrastar muda a
+   largura, duplo clique volta ao padrão, setas do teclado também mudam (com a alça em foco). Lembrada entre visitas em
+   bec-largura. Só em telas largas (acima de 900 px); no celular o painel fica embaixo do mapa, sem alça. Ao soltar, avisa
+   o mapa com o evento "bec-painel-largura" (o globo e a versão leve reenquadram o Brasil) */
+(function larguraPainel() {
+  const iniciar = () => {
+    const dock = document.querySelector(".dock");
+    if (!dock) return;
+    const alca = document.createElement("div");
+    alca.className = "alca-painel"; alca.tabIndex = 0;
+    alca.setAttribute("role", "separator"); alca.setAttribute("aria-orientation", "vertical");
+    alca.setAttribute("aria-label", "Largura do painel");
+    alca.title = "Arraste para mudar a largura do painel (duplo clique volta ao tamanho padrão)";
+    dock.parentNode.insertBefore(alca, dock);
+    const largo = () => innerWidth > 900;
+    const limites = () => [340, Math.max(340, Math.min(900, Math.round(innerWidth * 0.6)))];
+    let guardada = null;
+    try { guardada = +localStorage.getItem("bec-largura") || null; } catch (e) {}
+    const posicionar = () => {
+      alca.hidden = !largo() || dock.hidden;
+      if (alca.hidden) return;
+      const dir = parseFloat(getComputedStyle(dock).right) || 0;
+      alca.style.right = (dir + dock.offsetWidth - 6) + "px";
+      alca.style.top = dock.offsetTop + "px"; alca.style.height = dock.offsetHeight + "px";
+      alca.setAttribute("aria-valuenow", dock.offsetWidth);
+    };
+    const aplicar = w => {
+      if (!largo() || !w) dock.style.width = "";
+      else { const [a, b] = limites(); dock.style.width = Math.min(b, Math.max(a, Math.round(w))) + "px"; }
+      posicionar();
+    };
+    const avisar = () => dispatchEvent(new Event("bec-painel-largura"));
+    const guardar = () => {
+      guardada = dock.style.width ? dock.offsetWidth : null;
+      try { guardada ? localStorage.setItem("bec-largura", guardada) : localStorage.removeItem("bec-largura"); } catch (e) {}
+      avisar();
+    };
+    let x0 = 0, w0 = 0, arrastando = false;
+    alca.addEventListener("pointerdown", e => {
+      if (e.button !== 0) return;
+      arrastando = true; x0 = e.clientX; w0 = dock.offsetWidth;
+      alca.setPointerCapture(e.pointerId); alca.classList.add("ativa"); document.body.classList.add("arrastando-painel");
+      e.preventDefault();
+    });
+    alca.addEventListener("pointermove", e => { if (arrastando) aplicar(w0 + (x0 - e.clientX)); });
+    const soltar = () => {
+      if (!arrastando) return;
+      arrastando = false; alca.classList.remove("ativa"); document.body.classList.remove("arrastando-painel");
+      if (dock.offsetWidth !== w0) guardar();
+    };
+    alca.addEventListener("pointerup", soltar); alca.addEventListener("pointercancel", soltar);
+    alca.addEventListener("dblclick", () => { aplicar(null); guardar(); });
+    alca.addEventListener("keydown", e => {
+      const d = e.key === "ArrowLeft" ? 20 : e.key === "ArrowRight" ? -20 : 0;
+      if (!d) return;
+      e.preventDefault(); aplicar(dock.offsetWidth + d); guardar();
+    });
+    aplicar(guardada);
+    addEventListener("resize", () => aplicar(guardada));
+    if (window.ResizeObserver) new ResizeObserver(posicionar).observe(dock);
+    new MutationObserver(posicionar).observe(dock, { attributes: true, attributeFilter: ["hidden"] });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
+})();

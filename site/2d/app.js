@@ -1263,6 +1263,7 @@ function rewind(f) {
   layout(); render(); ficha();
   if (NAME[UF_INICIAL]) select(UF_INICIAL);
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
+  addEventListener("bec-painel-largura", layout); // largura do painel mudada pela alça (icones.js)
   if (!reduce) {
     states.style("opacity", 0).transition().delay(d => 150 + path.centroid(d)[0] * 1.1).duration(700).style("opacity", 1)
       .on("end", function () { d3.select(this).style("opacity", null); });
