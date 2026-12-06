@@ -35,7 +35,7 @@ PREVIA = False
 # sem link no menu das outras páginas). Aprovadas pelo Edu em 09/11/2026: False.
 PREVIA_ESTADOS = False
 
-VERSAO_ESTILO = "60"     # style.css (o mesmo número do mapa)
+VERSAO_ESTILO = "61"     # style.css (o mesmo número do mapa)
 VERSAO_PAGINAS = "4"     # paginas/paginas.css e paginas/paginas.js
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 MESES_LONGOS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro",
@@ -488,6 +488,8 @@ def pagina_metodologia(F, meta, conjuntos, data_dados):
             partes.append(f"<p>{e(m['obs'])}</p>")
         if x.get("explica"):
             partes.append(f"<p>{e(x['explica'])}</p>")
+        if x.get("aviso"):
+            partes.append(f"<p><b>Aviso da fonte:</b> {e(x['aviso'])}</p>")
         if x.get("conta"):
             partes.append(f"<p><b>Conta do site:</b> {e(x['conta'])}.</p>")
         if m.get("consulta") or m.get("catalogo"):

@@ -832,6 +832,7 @@ function rewind(f) {
         <span><span class="nm">${l.id === "rail" ? '<i class="key trilho"></i>' : l.cor ? `<i class="key" style="background:var(${l.cor})"></i>` : ""}${l.nome} ${pill(l.nivel)}</span>
         <span class="src">${l.fonte}${quando(l.id)} · ${F.ministerios[l.ministerio]}${l.baixando ? " · <b>carregando…</b>" : ""}${l.falhou ? " · <b>não foi possível carregar agora; tente de novo</b>" : ""}${NO_ESTADO.has(l.id) ? " · <b>ícones ao escolher um estado</b>" : ""}</span></span>
       </label>`).join("") : `<p class="note">Este ministério ainda não tem camadas de mapa.</p>`;
+    if (typeof aplicarTextos === "function") aplicarTextos();
     lv.filter(l => l.nivel !== "pendente").forEach(l => document.getElementById("ly-" + l.id).onchange = e => { l.on = e.target.checked; l.mexeu = true; l.auto = false; render(); });
     /* ligar ou desligar de uma vez todas as camadas da lista (respeita o ministério escolhido) */
     const lig = lv.filter(l => l.nivel !== "pendente"), todas = document.getElementById("todas");
@@ -851,6 +852,34 @@ function rewind(f) {
     }
   }
 
+  /* "Textos curtos" (pedido do Edu em 06/12/2026): cada camada mostra só as 2 primeiras linhas do texto; clicar no texto de
+     uma camada abre o texto inteiro só dela. Começa com os textos completos; a escolha fica guardada (bec-textos). Na
+     primeira visita, o botão pisca duas vezes depois que o mapa abre, para avisar que existe (bec-textos-visto) */
+  let textosCurtos = false; const abertos = new Set();
+  try { textosCurtos = localStorage.getItem("bec-textos") === "curtos"; } catch (e) {}
+  const btCurtos = document.getElementById("textos-curtos");
+  if (btCurtos) {
+    btCurtos.onclick = () => { textosCurtos = !textosCurtos; abertos.clear();
+      try { localStorage.setItem("bec-textos", textosCurtos ? "curtos" : "completos"); localStorage.setItem("bec-textos-visto", "1"); } catch (e) {}
+      render(); };
+    let visto = true;
+    try { visto = !!localStorage.getItem("bec-textos-visto") || !!localStorage.getItem("bec-textos"); } catch (e) {}
+    if (!visto && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      setTimeout(() => { btCurtos.classList.add("piscar-2"); try { localStorage.setItem("bec-textos-visto", "1"); } catch (e) {} }, 3500);
+  }
+  function aplicarTextos() {
+    const box = document.getElementById("layers");
+    if (!box) return;
+    box.classList.toggle("curtos", textosCurtos);
+    if (btCurtos) btCurtos.setAttribute("aria-pressed", textosCurtos);
+    box.querySelectorAll(".layer").forEach(lb => {
+      const id = (lb.querySelector("input") || {}).id, src = lb.querySelector(".src");
+      if (!id || !src) return;
+      lb.classList.toggle("aberto", abertos.has(id));
+      src.onclick = ev => { if (!textosCurtos) return; ev.preventDefault(); ev.stopPropagation();
+        abertos.has(id) ? abertos.delete(id) : abertos.add(id); lb.classList.toggle("aberto", abertos.has(id)); };
+    });
+  }
   /* "Legenda no mapa": mostra ou esconde tudo o que fica sobre o mapa (escala de cores e símbolos das camadas).
      Começa ligada; a escolha fica guardada neste navegador. A legenda completa fica sempre no rodapé. */
   let legMapa = true;

@@ -516,3 +516,10 @@ canvas.fundo-vivo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;point
   background:linear-gradient(180deg,#4a879c 0%,#245f72 22%,#164656 50%,#0f3644 78%,#205a6d 100%);border-color:var(--accent);color:var(--ink)}
 .apoiar>span,.apoiar .moedas{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.apoiar::after{transition:none}}
+/* "Textos curtos" nas camadas (pedido do Edu em 06/12/2026): 2 linhas e "…"; clicar no texto abre só aquela camada */
+#layers.curtos .layer:not(.aberto) .src{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#layers.curtos .layer .src{cursor:zoom-in}
+#layers.curtos .layer.aberto .src{cursor:zoom-out}
+#textos-curtos[aria-pressed="true"]{color:var(--night);background:var(--accent);border-color:var(--accent)}
+@keyframes piscar-bt{0%,100%{box-shadow:none}25%,75%{box-shadow:0 0 0 3px var(--accent)}}
+.chip.piscar-2{animation:piscar-bt 1.1s ease-in-out 2}
