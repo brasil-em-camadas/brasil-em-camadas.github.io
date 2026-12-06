@@ -333,37 +333,31 @@ async function seloDados(base) {
   brand.insertAdjacentHTML("beforeend", `<span class="selo-dados" title="Última vez que o robô do site buscou os dados nos órgãos oficiais. Cada camada mostra a própria data no painel.">`
     + `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Dados atualizados em ${d}</span>`);
 }
-/* "CAMADAS" em aba (pedido do Edu em 06/12/2026): quando os botões do cabeçalho das camadas ("Textos curtos", "Legenda no
-   mapa", "Ligar todas") não cabem na mesma linha do título, o título sobe para uma linha própria e os botões descem para a
-   de baixo; uma linha dourada vem da linha dos botões, sobe contornando "CAMADAS" e desce de novo. Cabendo, fica como antes.
-   Usado pelos dois mapas (o cabeçalho está no HTML); refeito quando muda o tamanho, a letra ou o texto de um botão */
-(function abaCamadas() {
+/* divisória das camadas (pedido do Edu em 06/12/2026): "CAMADAS" centralizado e os botões do cabeçalho ("Textos curtos",
+   "Legenda no mapa", "Ligar todas") embaixo, também centralizados, sempre nessas posições. Uma linha dourada atravessa o
+   painel na altura entre o título e os botões, como uma divisão entre a parte de cima (pinturas) e as camadas, e no meio
+   sobe contornando "CAMADAS". Usado pelos dois mapas (o cabeçalho está no HTML); refeito quando muda o tamanho ou a letra */
+(function divisoriaCamadas() {
   const iniciar = () => {
     const bt = document.getElementById("todas"), cab = bt && bt.closest(".cab");
     if (!cab) return;
+    cab.classList.add("aba");
     const tit = cab.querySelector("h2"), bts = cab.querySelector(".cab-bt");
     let svg = null, pendente = false;
     const desenhar = () => {
       pendente = false;
       if (!cab.offsetWidth) return;
-      const vis = [...bts.children].filter(b => !b.hidden && b.offsetWidth);
-      const gap = parseFloat(getComputedStyle(bts).columnGap) || 6;
-      const largBts = vis.reduce((s, b) => s + b.offsetWidth, 0) + gap * Math.max(0, vis.length - 1);
-      const ct = getComputedStyle(tit), largTit = tit.scrollWidth - parseFloat(ct.paddingLeft) - parseFloat(ct.paddingRight);
-      const cabe = largTit + 10 + largBts <= cab.clientWidth;
-      cab.classList.toggle("aba", !cabe);
-      if (cabe) { if (svg) { svg.remove(); svg = null; } return; }
       const rc = cab.getBoundingClientRect(), rt = tit.getBoundingClientRect(), rb = bts.getBoundingClientRect();
-      const W = rc.width, H = rc.height, x1 = rt.right - rc.left + 12, topo = 1, base = Math.round((rt.bottom + rb.top) / 2 - rc.top);
-      const r = Math.min(8, (base - topo) / 2), f = 6;
-      const d = `M${W},${base} H${x1 + f} Q${x1},${base} ${x1},${base - f} V${topo + r} Q${x1},${topo} ${x1 - r},${topo} H${r} Q0,${topo} 0,${topo + r} V${base}`;
+      const W = rc.width, H = rc.height, a = rt.left - rc.left, b = rt.right - rc.left, topo = 1;
+      const base = Math.round((rt.bottom + rb.top) / 2 - rc.top), r = Math.min(10, (base - topo) / 2), f = 7;
+      const d = `M0,${base} H${a - f} Q${a},${base} ${a},${base - f} V${topo + r} Q${a},${topo} ${a + r},${topo} `
+        + `H${b - r} Q${b},${topo} ${b},${topo + r} V${base - f} Q${b},${base} ${b + f},${base} H${W}`;
       if (!svg) { cab.insertAdjacentHTML("afterbegin", `<svg class="aba-linha" aria-hidden="true"><path/></svg>`); svg = cab.querySelector(".aba-linha"); }
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
       svg.querySelector("path").setAttribute("d", d);
     };
     const pedir = () => { if (!pendente) { pendente = true; requestAnimationFrame(desenhar); } };
-    if (window.ResizeObserver) { const ro = new ResizeObserver(pedir); ro.observe(cab); [...bts.children].forEach(b => ro.observe(b)); }
-    new MutationObserver(pedir).observe(bts, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
+    if (window.ResizeObserver) { const ro = new ResizeObserver(pedir); ro.observe(cab); ro.observe(tit); ro.observe(bts); }
     addEventListener("resize", pedir);
     pedir();
   };
