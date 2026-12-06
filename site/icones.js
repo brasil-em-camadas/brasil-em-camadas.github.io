@@ -475,12 +475,23 @@ const CAMPOS_REPORTE = { onde: "entry.131081640", aparelho: "entry.146353357" };
       if (!dlg) {
         const corpo = SECOES.map(([h, itens]) => `<section><h3>${h}</h3><ul>${itens.filter(Boolean).map(i => `<li>${i}</li>`).join("")}</ul></section>`).join("");
         document.body.insertAdjacentHTML("beforeend", `<dialog class="ajuda" id="ajuda" aria-labelledby="ajuda-tit">
-          <div class="ajuda-cab"><h2 id="ajuda-tit">Como usar o mapa</h2><button type="button" class="ajuda-fechar" aria-label="Fechar a ajuda">Fechar ✕</button></div>
+          <div class="ajuda-cab"><h2 id="ajuda-tit">Como usar o mapa</h2><span class="ajuda-acoes"><span class="ajuda-letra" role="group" aria-label="Tamanho das letras da ajuda"><button type="button" data-d="-1" title="Diminuir as letras">A−</button><button type="button" data-d="1" title="Aumentar as letras">A+</button></span><button type="button" class="ajuda-fechar" aria-label="Fechar a ajuda">Fechar ✕</button></span></div>
           <p class="ajuda-intro">O Brasil em Camadas mostra dados públicos sobre o Brasil num mapa. Cada número diz de onde veio, de quando é e quanto dá para confiar nele.</p>
           <div class="ajuda-corpo">${corpo}</div>
           <p class="ajuda-pe"><a class="pg-reportar" href="${FORM_REPORTE}" target="_blank" rel="noopener">Reportar um problema</a></p></dialog>`);
         dlg = document.getElementById("ajuda");
         dlg.querySelector(".ajuda-fechar").onclick = () => dlg.close();
+        /* A− e A+ da ajuda (pedido do Edu em 06/12/2026): só o texto da janela; lembrado em bec-ajuda-letra */
+        const ESC_AJ = [0.9, 1, 1.15, 1.3, 1.5], bts = dlg.querySelectorAll(".ajuda-letra button");
+        let ia = 1; try { const v = +localStorage.getItem("bec-ajuda-letra"); if (ESC_AJ.includes(v)) ia = ESC_AJ.indexOf(v); } catch (e) {}
+        const letraAj = d => {
+          ia = Math.max(0, Math.min(ESC_AJ.length - 1, ia + d));
+          dlg.style.setProperty("--aj", ESC_AJ[ia]);
+          bts[0].disabled = ia === 0; bts[1].disabled = ia === ESC_AJ.length - 1;
+          try { localStorage.setItem("bec-ajuda-letra", ESC_AJ[ia]); } catch (e) {}
+        };
+        bts.forEach(b => b.onclick = () => letraAj(+b.dataset.d));
+        letraAj(0);
         dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
         const r2 = dlg.querySelector(".ajuda-pe a");
         const at2 = () => { r2.href = linkReporte(); };

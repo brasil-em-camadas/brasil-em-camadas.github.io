@@ -555,12 +555,22 @@ dialog.ajuda::backdrop{background:rgba(3,8,12,.62)}
 .ajuda-cab h2{margin:0;font-size:.82rem}
 .ajuda-fechar{font:600 .84rem var(--f-body);color:var(--muted);background:none;border:1px solid var(--hair);border-radius:999px;padding:5px 12px;cursor:pointer}
 .ajuda-fechar:hover,.ajuda-fechar:focus-visible{color:var(--ink);border-color:var(--accent)}
-.ajuda-intro{margin:14px 20px 4px;font-size:.98rem;line-height:1.5}
+.ajuda-intro{margin:14px 20px 4px;font-size:calc(.98rem * var(--aj,1));line-height:1.5}
 .ajuda-corpo{padding:0 20px 4px}
-.ajuda-corpo h3{font:600 1rem var(--f-body);color:var(--accent);margin:16px 0 6px}
+.ajuda-corpo h3{font:600 calc(1rem * var(--aj,1)) var(--f-body);color:var(--accent);margin:16px 0 6px}
 .ajuda-corpo ul{margin:0;padding-left:20px}
-.ajuda-corpo li{margin:0 0 7px;line-height:1.5;font-size:.95rem;color:var(--ink)}
+.ajuda-corpo li{margin:0 0 7px;line-height:1.5;font-size:calc(.95rem * var(--aj,1));color:var(--ink)}
 .ajuda-corpo a,.ajuda-intro a{color:var(--accent)}
 .ajuda-pe{margin:14px 20px 20px}
-.ajuda-pe .pg-reportar{display:inline-block;font:600 .9rem var(--f-body);color:var(--ink);text-decoration:none;padding:7px 16px;border-radius:999px;border:1px solid rgba(120,190,215,.5);background:rgba(120,190,215,.1)}
+.ajuda-pe .pg-reportar{display:inline-block;font:600 calc(.9rem * var(--aj,1)) var(--f-body);color:var(--ink);text-decoration:none;padding:7px 16px;border-radius:999px;border:1px solid rgba(120,190,215,.5);background:rgba(120,190,215,.1)}
 .ajuda-pe .pg-reportar:hover,.ajuda-pe .pg-reportar:focus-visible{background:rgba(120,190,215,.22);border-color:#78bed7}
+.ajuda-acoes{display:flex;align-items:center;gap:10px}
+.ajuda-letra{display:flex;border:1px solid var(--hair);border-radius:999px;overflow:hidden}
+.ajuda-letra button{font:600 .84rem var(--f-body);color:var(--muted);background:none;border:0;padding:5px 12px;cursor:pointer}
+.ajuda-letra button+button{border-left:1px solid var(--hair)}
+.ajuda-letra button:hover:not(:disabled),.ajuda-letra button:focus-visible{color:var(--ink)}
+.ajuda-letra button:disabled{opacity:.35;cursor:default}
+.ajuda-cab{flex-wrap:wrap;row-gap:10px}
+.ajuda-cab h2{white-space:nowrap}
+.ajuda-acoes{margin-left:auto}
+.ajuda-fechar{white-space:nowrap}
