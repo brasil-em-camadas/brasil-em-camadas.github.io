@@ -744,7 +744,35 @@ const FOGUETE = `<path class="chama" d="M10 27.2Q12 34 14 27.2z" fill="#ffc45a"/
   const folga = () => largo() ? { top: topo() + 40, bottom: 40, left: 10, right: espacoPainel() + 110 } : { top: 20, bottom: 20, left: 12, right: 12 };
   function ajustarCabecalho() {
     stage.style.setProperty("--head", (topo() + 4) + "px"); stage.style.setProperty("--dock-w", espacoPainel() + "px");
+    if (TESTE) barraCurva();
     requestAnimationFrame(afastarLegenda);
+  }
+  /* versão de teste (pedido do Edu em 06/12/2026): ministérios na 1ª linha, à direita; os botões das páginas embaixo do
+     título; a barra é mais alta só do lado do título e sobe numa curva para contornar os ministérios. O fundo é um desenho
+     (SVG) refeito a cada mudança de tamanho; o painel da direita começa logo abaixo da parte baixa da barra (--head-dir) */
+  function barraCurva() {
+    const top = document.getElementById("top");
+    let svg = top.querySelector(".barra-curva");
+    if (!largo()) { if (svg) svg.remove(); stage.style.removeProperty("--head-dir"); return; }
+    const r0 = top.getBoundingClientRect(), W = r0.width, H = r0.height;
+    const esq = [top.querySelector(".brand"), top.querySelector(".paginas-topo")].map(e => e.getBoundingClientRect().right - r0.left);
+    const mins = document.getElementById("mins").getBoundingClientRect();
+    const h1 = Math.min(H, Math.round(mins.bottom - r0.top + 10)), bw = Math.round(Math.max(...esq) + 28);
+    const R = Math.max(0, Math.min(22, (H - h1) / 2, bw / 4));
+    const borda = `M${W},${h1} H${bw + R} Q${bw},${h1} ${bw},${h1 + R} V${H - R} Q${bw},${H} ${bw - R},${H} H0`;
+    if (!svg) { top.insertAdjacentHTML("afterbegin", `<svg class="barra-curva" aria-hidden="true"><path class="f"/><path class="l"/></svg>`); svg = top.querySelector(".barra-curva"); }
+    svg.setAttribute("viewBox", `0 0 ${W} ${H + 2}`); svg.setAttribute("width", W); svg.setAttribute("height", H + 2);
+    svg.querySelector(".f").setAttribute("d", `M0,0 H${W} V${h1} ` + borda.slice(borda.indexOf("H", 1)) + " Z");
+    svg.querySelector(".l").setAttribute("d", borda);
+    stage.style.setProperty("--head-dir", (h1 + 4) + "px");
+  }
+  if (TESTE) {
+    addEventListener("resize", () => requestAnimationFrame(barraCurva));
+    /* o selo "Dados atualizados" (que chega depois) vai para a 2ª linha, junto dos botões das páginas: sobra espaço
+       para os ministérios na 1ª */
+    const brand = document.querySelector(".brand"), pags = document.querySelector(".paginas-topo");
+    const moverSelo = () => { const s = brand.querySelector(".selo-dados"); if (s && pags) { pags.append(s); barraCurva(); } };
+    new MutationObserver(moverSelo).observe(brand, { childList: true }); moverSelo();
   }
   /* enquadramento pelo continente: cada estado traz a "caixa" sem as ilhas oceânicas (Fernando de Noronha, Trindade),
      gravada pelo gerador do contorno; sem ela, o Espírito Santo seria enquadrado junto com Trindade, a 1.100 km da costa */
