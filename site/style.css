@@ -484,21 +484,22 @@ canvas.fundo-vivo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;point
 @keyframes piscar-aba{0%,100%{box-shadow:none}30%,70%{box-shadow:0 0 0 2px var(--accent)}}
 .abas button.piscar{animation:piscar-aba 1.2s ease-in-out 1}
 @media (prefers-reduced-motion:reduce){.abas button.piscar{animation:none;text-decoration:underline}}
-/* versão de teste (06/12/2026, pedido do Edu): barra com curva e botão de apoio em azul metálico */
+/* barra superior com curva, no globo (pedido do Edu em 06/12/2026): ministérios na 1ª linha, à direita; selo e botões das
+   páginas embaixo do título; o fundo é um SVG (barraCurva(), no app3d.js). A versão leve não tem a classe "curva" e fica como antes */
 @media (min-width:901px){
-  html.teste .top{display:grid;grid-template-columns:max-content 1fr;grid-template-rows:auto auto;align-items:center;gap:8px 28px;
+  .top.curva{display:grid;grid-template-columns:max-content 1fr;grid-template-rows:auto auto;align-items:center;gap:8px 28px;
     background:none;border-bottom:0;box-shadow:none;padding-block:10px 12px}
-  html.teste .top .brand{grid-column:1;grid-row:1}
-  html.teste .top .paginas-topo{grid-column:1/-1;grid-row:2;justify-self:start;margin-left:0;justify-content:flex-start}
-  html.teste .top .mins{grid-column:2;grid-row:1;justify-content:flex-end;margin-left:0}
-  html.teste .barra-curva{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;overflow:visible;
+  .top.curva .brand{grid-column:1;grid-row:1}
+  .top.curva .paginas-topo{grid-column:1/-1;grid-row:2;justify-self:start;margin-left:0;justify-content:flex-start}
+  .top.curva .mins{grid-column:2;grid-row:1;justify-content:flex-end;margin-left:0}
+  .barra-curva{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;overflow:visible;
     filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
-  html.teste .barra-curva .f{fill:var(--bar)}
-  html.teste .barra-curva .l{fill:none;stroke:var(--hair);stroke-width:1}
-  html.teste .dock,html.teste .unfold{top:var(--head-dir,var(--head,96px))}
-  html.teste .paginas-topo .selo-dados{margin-left:6px}
-  html.teste .mins{gap:4px 12px}
-  html.teste .unfold{top:calc(var(--head-dir,var(--head,96px)) + 12px)}
+  .barra-curva .f{fill:var(--bar)}
+  .barra-curva .l{fill:none;stroke:var(--hair);stroke-width:1}
+  .dock,.unfold{top:var(--head-dir,var(--head,96px))}
+  .paginas-topo .selo-dados{margin-left:6px}
+  .top.curva .mins{gap:4px 12px}
+  .unfold{top:calc(var(--head-dir,var(--head,96px)) + 12px)}
 }
 /* botão "Apoie este projeto" em azul metálico (aprovado pelo Edu em 06/12/2026; mapa, versão leve e páginas de texto):
    degradê de azul com brilho em cima e um reflexo que passa ao apontar o mouse */

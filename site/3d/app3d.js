@@ -744,15 +744,16 @@ const FOGUETE = `<path class="chama" d="M10 27.2Q12 34 14 27.2z" fill="#ffc45a"/
   const folga = () => largo() ? { top: topo() + 40, bottom: 40, left: 10, right: espacoPainel() + 110 } : { top: 20, bottom: 20, left: 12, right: 12 };
   function ajustarCabecalho() {
     stage.style.setProperty("--head", (topo() + 4) + "px"); stage.style.setProperty("--dock-w", espacoPainel() + "px");
-    if (TESTE) barraCurva();
+    barraCurva();
     requestAnimationFrame(afastarLegenda);
   }
-  /* versão de teste (pedido do Edu em 06/12/2026): ministérios na 1ª linha, à direita; os botões das páginas embaixo do
+  /* barra com curva (pedido do Edu em 06/12/2026; da versão de teste ao site normal no mesmo dia): ministérios na 1ª linha, à direita; os botões das páginas embaixo do
      título; a barra é mais alta só do lado do título e sobe numa curva para contornar os ministérios. O fundo é um desenho
      (SVG) refeito a cada mudança de tamanho; o painel da direita começa logo abaixo da parte baixa da barra (--head-dir) */
   function barraCurva() {
     const top = document.getElementById("top");
     let svg = top.querySelector(".barra-curva");
+    top.classList.toggle("curva", largo());
     if (!largo()) { if (svg) svg.remove(); stage.style.removeProperty("--head-dir"); return; }
     const r0 = top.getBoundingClientRect(), W = r0.width, H = r0.height;
     const esq = [top.querySelector(".brand"), top.querySelector(".paginas-topo")].map(e => e.getBoundingClientRect().right - r0.left);
@@ -766,7 +767,7 @@ const FOGUETE = `<path class="chama" d="M10 27.2Q12 34 14 27.2z" fill="#ffc45a"/
     svg.querySelector(".l").setAttribute("d", borda);
     stage.style.setProperty("--head-dir", (h1 + 4) + "px");
   }
-  if (TESTE) {
+  {
     addEventListener("resize", () => requestAnimationFrame(barraCurva));
     /* o selo "Dados atualizados" (que chega depois) vai para a 2ª linha, antes dos botões das páginas (pedido do Edu em
        06/12/2026): sobra espaço para os ministérios na 1ª */
