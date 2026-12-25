@@ -151,7 +151,7 @@ const FOGUETE = `<path class="chama" d="M10 27.2Q12 34 14 27.2z" fill="#ffc45a"/
     /* capitais dos países vizinhos (Natural Earth) */
     getJSON(D + "geo/capitais_vizinhos.json")]);
   if (!F || !estados) { document.getElementById("ficha").innerHTML = `<p class="note">Não foi possível carregar os dados. Recarregue a página.</p>`; return; }
-  Object.entries(F.niveis || {}).forEach(([k, n]) => { NIVEL[k] = ["n-" + k, n.nome, n.explica]; });
+  Object.entries(F.niveis || {}).filter(([, n]) => TESTE || !n.teste).forEach(([k, n]) => { NIVEL[k] = ["n-" + k, n.nome, n.explica]; });
   const NAME = {}; estados.features.forEach(f => NAME[f.properties.sigla] = f.properties.name);
 
   const DATA = {}, UNICO = {};
@@ -176,6 +176,8 @@ const FOGUETE = `<path class="chama" d="M10 27.2Q12 34 14 27.2z" fill="#ffc45a"/
   /* versão de teste: período e comparação nas pinturas que têm acervo (periodos.js); ao mudar, refaz o mapa e a ficha */
   if (TESTE && typeof PERIODOS !== "undefined") PERIODOS.iniciar({ NIVEL, aoMudar: () => { render(); ficha(); } });
   const PER = TESTE && typeof PERIODOS !== "undefined";
+  /* versão de teste: a posição do Brasil no mundo (FAO, mundo.js), na ficha do Brasil e embaixo das pinturas */
+  const MUN = TESTE && typeof BRMUNDO !== "undefined";
   const LAYERS = F.camadas.map(l => ({ ...l, on: !!l.ligada && l.nivel !== "pendente" }));
   /* camadas ligadas a uma pintura (ex.: Rebanho bovino → rebanho por município): clicar de novo na pintura liga e desliga */
   const camadasDa = id => { const P = PAINT.find(p => p.id === id);
@@ -1267,6 +1269,11 @@ const FOGUETE = `<path class="chama" d="M10 27.2Q12 34 14 27.2z" fill="#ffc45a"/
       if (!per) { per = document.createElement("div"); per.id = "periodo"; per.className = "periodo"; dica.after(per); }
       PERIODOS.painel(per, Pa, DATA[paint]);
     }
+    if (MUN) {
+      let mu = document.getElementById("paint-mundo");
+      if (!mu) { mu = document.createElement("p"); mu.id = "paint-mundo"; mu.className = "note dica"; dica.after(mu); }
+      mu.innerHTML = BRMUNDO.linha(paint); mu.hidden = !mu.innerHTML;
+    }
     document.querySelectorAll("#paint .chip:not([disabled])").forEach(b => b.onclick = () => {
       /* 1º clique pinta os estados; os seguintes, na mesma pintura, ligam e desligam as camadas dela */
       const id = b.dataset.p, cs = camadasDa(id);
@@ -1891,6 +1898,7 @@ const FOGUETE = `<path class="chama" d="M10 27.2Q12 34 14 27.2z" fill="#ffc45a"/
           ${pill(DATA.defesa.nivel)} <span class="note">Ministério da Defesa, empresas credenciadas: ${fmt(DATA.defesa.eed)} estratégicas de defesa (EED) e ${fmt(DATA.defesa.ed)} de defesa (ED); ${esc(DATA.defesa.referencia)} · atualizado em ${DATA.defesa.atualizado_em}</span>` : ""}
         ${DATA.evpc && DATA.evpc.brasil ? `<div class="kv" style="margin-top:8px"><span>Eletropostos</span><span class="v">≈ ${fmt1(DATA.evpc.brasil.valor / 1000)} mil</span></div>
           ${pill(DATA.evpc.nivel)} <span class="note">${esc(DATA.evpc.fonte)}, pontos públicos e semipúblicos, ${esc(DATA.evpc.referencia)}; ${esc(DATA.evpc.brasil.nota)} · atualizado em ${DATA.evpc.atualizado_em}</span>` : ""}
+        ${MUN ? BRMUNDO.ficha() : ""}
         ${fichaComex(null)}
         <p class="lede">Clique num estado para aproximar. Arraste para girar o globo, role para aproximar e use o botão "Relevo 3D" para ver as montanhas em altura.</p>`;
       fichaPeriodo();
@@ -1957,6 +1965,8 @@ const FOGUETE = `<path class="chama" d="M10 27.2Q12 34 14 27.2z" fill="#ffc45a"/
 
   /* ---------- abertura ---------- */
   ajustarCabecalho(); controls(); ficha();
+  /* depois da abertura: o mundo.js refaz o painel e a ficha quando o arquivo chega */
+  if (MUN) BRMUNDO.iniciar({ base: D, pill, esc, aoCarregar: () => { render(); ficha(); } });
   limitarZoom(); verBrasil(0);
   /* o selo "Dados atualizados" chega depois e, em telas médias (ex.: 1440 px), faz o cabeçalho quebrar em duas linhas;
      sem refazer a altura, a linha "Brasil · 27 UFs" ficava atrás dele (achado em 09/11/2026) */

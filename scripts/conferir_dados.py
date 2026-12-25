@@ -110,6 +110,15 @@ pd=J('trafego/pedagios.json'); P=pd['pracas']
 chk('pedágios: meta', len(P)==pd['meta']['pracas'] and sum(1 for p in P if p[12]==0)==pd['meta']['com_numero'], f"{len(P)} {collections.Counter(p[12] for p in P)}")
 bad=[(p[2],p[8],p[9]) for p in P if p[12]==0 and (not p[8] or p[9] is None or not 0<=p[9]<=100)]
 chk('pedágios: valores válidos', not bad, str(bad)[:200])
+# FAO (o Brasil no mundo) contra o IBGE do mesmo ano, no acervo das lavouras: a FAO recebe os números do IBGE
+fa=J('mundo/fao.json'); P={p['id']:p for p in fa['produtos']}; q=Path(D).parent/'acervo'/'lavouras-ibge'/fa['referencia']/'brasil.csv'
+if q.exists():
+    import csv
+    ib={r['lavoura']:r['quantidade'] for r in csv.DictReader(open(q,encoding='utf-8'))}
+    par={'soja':'soja','milho':'milho','cana':'cana_de_acucar','cafe':'cafe','laranja':'laranja','cacau':'cacau','trigo':'trigo'}
+    bad={k:(P[k]['valor'],ib.get(v)) for k,v in par.items() if not ib.get(v,'').replace('.','').isdigit() or abs(P[k]['valor']/float(ib[v])-1)>0.03}
+    chk('FAO: lavouras do Brasil iguais às do IBGE no mesmo ano (±3%)', not bad, str(bad))
+chk('FAO: posição combina com os maiores países', all((p['maiores'][p['posicao']-1][0]=='Brasil') if p['posicao']<=min(4,len(p['maiores'])) else all(m[0]!='Brasil' for m in p['maiores']) for p in fa['produtos']))
 # eletropostos
 el=J('eletropostos.json')
 print('     eletropostos brasil:', json.dumps(el['brasil'],ensure_ascii=False)[:200], '| regiões somam', sum((v['valor'] if isinstance(v,dict) else v) for v in el['regioes'].values()))

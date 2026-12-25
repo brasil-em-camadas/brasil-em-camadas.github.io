@@ -109,7 +109,7 @@ function rewind(f) {
     document.getElementById("ficha").innerHTML = `<p class="note">Não foi possível carregar os dados do mapa. Recarregue a página.</p>`;
     return;
   }
-  Object.entries(F.niveis || {}).forEach(([k, n]) => { NIVEL[k] = ["n-" + k, n.nome, n.explica]; });
+  Object.entries(F.niveis || {}).filter(([, n]) => TESTE || !n.teste).forEach(([k, n]) => { NIVEL[k] = ["n-" + k, n.nome, n.explica]; });
   estados.features.forEach(rewind);
   const viz = await getJSON("../data/geo/mundo.json");
   if (viz) viz.features.forEach(rewind);
@@ -144,6 +144,8 @@ function rewind(f) {
   /* versão de teste: período e comparação nas pinturas que têm acervo (periodos.js); ao mudar, refaz o mapa e a ficha */
   if (TESTE && typeof PERIODOS !== "undefined") PERIODOS.iniciar({ NIVEL, aoMudar: () => { render(); ficha(); } });
   const PER = TESTE && typeof PERIODOS !== "undefined";
+  /* versão de teste: a posição do Brasil no mundo (FAO, mundo.js), na ficha do Brasil e embaixo das pinturas */
+  const MUN = TESTE && typeof BRMUNDO !== "undefined";
   const LAYERS = F.camadas.map(l => ({ ...l, on: !!l.ligada && l.nivel !== "pendente" }));
   /* camadas ligadas a uma pintura (ex.: Rebanho bovino → rebanho por município): clicar de novo na pintura liga e desliga */
   const camadasDa = id => { const P = PAINT.find(p => p.id === id);
@@ -818,6 +820,11 @@ function rewind(f) {
       if (!per) { per = document.createElement("div"); per.id = "periodo"; per.className = "periodo"; dica.after(per); }
       PERIODOS.painel(per, Pa, DATA[paint]);
     }
+    if (MUN) {
+      let mu = document.getElementById("paint-mundo");
+      if (!mu) { mu = document.createElement("p"); mu.id = "paint-mundo"; mu.className = "note dica"; dica.after(mu); }
+      mu.innerHTML = BRMUNDO.linha(paint); mu.hidden = !mu.innerHTML;
+    }
     /* 1º clique pinta os estados; os seguintes, na mesma pintura, ligam e desligam as camadas dela */
     document.querySelectorAll("#paint .chip:not([disabled])").forEach(b => b.onclick = () => {
       const id = b.dataset.p, cs = camadasDa(id);
@@ -1195,6 +1202,7 @@ function rewind(f) {
           ${pill(DATA.defesa.nivel)} <span class="note">Ministério da Defesa, empresas credenciadas: ${fmt(DATA.defesa.eed)} estratégicas de defesa (EED) e ${fmt(DATA.defesa.ed)} de defesa (ED); ${esc(DATA.defesa.referencia)} · atualizado em ${DATA.defesa.atualizado_em}</span>` : ""}
         ${DATA.evpc && DATA.evpc.brasil ? `<div class="kv" style="margin-top:8px"><span>Eletropostos</span><span class="v">≈ ${fmt1(DATA.evpc.brasil.valor / 1000)} mil</span></div>
           ${pill(DATA.evpc.nivel)} <span class="note">${esc(DATA.evpc.fonte)}, pontos públicos e semipúblicos, ${esc(DATA.evpc.referencia)}; ${esc(DATA.evpc.brasil.nota)} · atualizado em ${DATA.evpc.atualizado_em}</span>` : ""}
+        ${MUN ? BRMUNDO.ficha() : ""}
         ${fichaComex(null)}
         <p class="lede">Clique num estado para aproximar. Cada camada mostra de onde veio o dado e seu nível de confiança. Arraste para mover e role para aproximar.</p>`;
       fichaPeriodo();
@@ -1261,6 +1269,8 @@ function rewind(f) {
 
   /* ---------- abertura ---------- */
   layout(); render(); ficha();
+  /* depois da abertura: o mundo.js refaz o painel e a ficha quando o arquivo chega */
+  if (MUN) BRMUNDO.iniciar({ base: "../data/", pill, esc, aoCarregar: () => { render(); ficha(); } });
   if (NAME[UF_INICIAL]) select(UF_INICIAL);
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
   addEventListener("bec-painel-largura", layout); // largura do painel mudada pela alça (icones.js)

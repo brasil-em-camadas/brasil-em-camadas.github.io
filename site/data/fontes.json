@@ -27,6 +27,11 @@
    "nome": "Base aberta internacional",
    "explica": "Base mundial aberta, real porém menos detalhada."
   },
+  "mundial": {
+   "nome": "Organismo internacional",
+   "explica": "Publicado por um organismo internacional (ex.: FAO), que reúne o que cada país informa e estima o que falta.",
+   "teste": true
+  },
   "calculado": {
    "nome": "Estimado / calculado",
    "explica": "Calculado por nós, com o método explicado."

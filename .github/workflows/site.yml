@@ -72,6 +72,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 20
         run: python scripts/atualizar_comex.py
+      # O Brasil no mundo (FAO, produção agropecuária por país): a FAO atualiza uma vez por ano, no fim de dezembro; o robô olha a
+      # data e só baixa quando muda. Se falhar, fica o arquivo antigo.
+      - name: Buscar a posição do Brasil no mundo (FAO)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scripts/atualizar_fao.py
       # Conferência dos dados do mapa: contas de consistência entre os arquivos (municípios somam o estado, totais batem…).
       # É só aviso: se achar diferença, o passo fica vermelho, o resultado vai para site/data/conferencia.json e o resto segue.
       - name: Conferir os dados do mapa (aviso)

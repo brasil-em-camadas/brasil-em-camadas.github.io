@@ -19,7 +19,7 @@
      aceso (muito); cinza frio = sem número (frio para não se confundir com o bege); cinza escuro = nenhum ou quase nada
      (menos de 0,1% do Brasil). Antes de 25/10/2026, uma escala verde */
   --q1:#6b5d4c; --q2:#8b6c43; --q3:#ae7f37; --q4:#d29a33; --q5:#f4c552; --sem-forte:#5f6b77; --sem-fraco:#363534;
-  --t-api:#7fd6c9; --t-manual:#b7d98a; --t-entidade:#e8b75a; --t-base:#a9bdf7; --t-calculado:#c9a2ff; --t-pendente:#ff8f80;
+  --t-api:#7fd6c9; --t-manual:#b7d98a; --t-entidade:#e8b75a; --t-base:#a9bdf7; --t-mundial:#f0a6d2; --t-calculado:#c9a2ff; --t-pendente:#ff8f80;
   --f-display:"Big Shoulders Display","Arial Narrow",sans-serif;
   --f-body:"Barlow",ui-sans-serif,system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
@@ -109,7 +109,7 @@ h2{font-family:var(--f-mono);font-weight:500;font-size:.76rem;letter-spacing:.18
 .layer .src{display:block;font-size:.84rem;color:var(--muted)}
 .layer.pend .nm{color:var(--muted)}
 .pill{font:500 .7rem var(--f-mono);letter-spacing:.04em;padding:1px 6px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
-.n-api{color:var(--t-api)}.n-manual{color:var(--t-manual)}.n-entidade{color:var(--t-entidade)}.n-base{color:var(--t-base)}.n-calculado{color:var(--t-calculado)}.n-pendente{color:var(--t-pendente)}
+.n-api{color:var(--t-api)}.n-manual{color:var(--t-manual)}.n-entidade{color:var(--t-entidade)}.n-base{color:var(--t-base)}.n-mundial{color:var(--t-mundial)}.n-calculado{color:var(--t-calculado)}.n-pendente{color:var(--t-pendente)}
 .fname{font-family:var(--f-display);font-weight:800;font-size:2.2rem;text-transform:uppercase;line-height:.95;margin:0 0 6px}
 .sec{padding-top:10px;margin-top:10px;border-top:1px solid var(--hair)}
 .sec h3{font-family:var(--f-mono);font-weight:500;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
@@ -574,3 +574,12 @@ dialog.ajuda::backdrop{background:rgba(3,8,12,.62)}
 .ajuda-cab h2{white-space:nowrap}
 .ajuda-acoes{margin-left:auto}
 .ajuda-fechar{white-space:nowrap}
+/* o Brasil no mundo (mundo.js; versão de teste desde 25/12/2026): posição, nome e parte do mundo na 1ª linha; barra e detalhe embaixo */
+.mu{display:grid;grid-template-columns:2.6em 1fr auto;column-gap:8px;align-items:baseline;padding:7px 0 2px}
+.mu-p{font-family:var(--f-mono);font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
+.mu-v{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.mu-b{grid-column:2/-1;height:4px;margin:3px 0 2px;border-radius:2px;background:rgba(255,255,255,.09);overflow:hidden}
+.mu-b i{display:block;height:100%;border-radius:2px;background:var(--accent)}
+.mu-d{grid-column:2/-1;font-size:.84rem;color:var(--muted);line-height:1.4}
+.mundo details{margin:8px 0}
+.mundo summary{cursor:pointer;color:var(--accent);font-size:.92rem;padding:4px 0}

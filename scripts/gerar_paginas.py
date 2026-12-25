@@ -35,7 +35,7 @@ PREVIA = False
 # sem link no menu das outras páginas). Aprovadas pelo Edu em 09/11/2026: False.
 PREVIA_ESTADOS = False
 
-VERSAO_ESTILO = "67"     # style.css (o mesmo número do mapa)
+VERSAO_ESTILO = "68"     # style.css (o mesmo número do mapa)
 VERSAO_PAGINAS = "4"     # paginas/paginas.css e paginas/paginas.js
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 MESES_LONGOS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro",
@@ -517,7 +517,7 @@ def pagina_metodologia(F, meta, conjuntos, data_dados):
         f'<p>{e(C.get("metodo"))}</p><p><b>Medida:</b> {e(C.get("medida"))}. <b>Como vira ano:</b> {e(C.get("como_vira_ano"))}. '
         f'<b>Situação:</b> {e(C.get("consolidacao"))}.</p>'
         f'<ul>{"".join(f"<li>{e(a)}</li>" for a in C.get("avisos", []))}</ul></article>' for C in conjuntos)
-    niveis = "".join(f'<li>{pill(F, k)} {e(n.get("explica"))}</li>' for k, n in (F.get("niveis") or {}).items())
+    niveis = "".join(f'<li>{pill(F, k)} {e(n.get("explica"))}</li>' for k, n in (F.get("niveis") or {}).items() if not n.get("teste"))
     naturezas = "".join(f'<li><span class="pg-nat">{e(n["nome"])}</span> {e(n.get("explica"))}</li>' for n in nat.values())
     corpo = f"""<h1>Metodologia e fontes</h1>
 <p class="pg-lede">De onde vem cada número do mapa, de quando é, como é calculado e o que é medição, estimativa ou conta do site. Esta página é feita, a cada publicação, do mesmo registro que o mapa usa (as fontes de cada pintura e camada) e das fichas técnicas do acervo: muda junto com o mapa. Nada é inventado: o que falta aparece como falta.</p>

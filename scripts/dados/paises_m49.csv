@@ -1,0 +1,247 @@
+m49,iso3,nome
+004,AFG,Afeganistão
+008,ALB,Albânia
+010,ATA,Antártica
+012,DZA,Argélia
+016,ASM,Samoa Americana
+020,AND,Andorra
+024,AGO,Angola
+028,ATG,Antígua e Barbuda
+031,AZE,Azerbaijão
+032,ARG,Argentina
+036,AUS,Austrália
+040,AUT,Áustria
+044,BHS,Bahamas
+048,BHR,Barein
+050,BGD,Bangladesh
+051,ARM,Armênia
+052,BRB,Barbados
+056,BEL,Bélgica
+060,BMU,Bermudas
+064,BTN,Butão
+068,BOL,Bolívia
+070,BIH,Bósnia-Herzegovina
+072,BWA,Botsuana
+074,BVT,Ilha Bouvet
+076,BRA,Brasil
+084,BLZ,Belize
+086,IOT,Território Britânico do Oceano Índico
+090,SLB,Ilhas Salomão
+092,VGB,Ilhas Virgens Britânicas
+096,BRN,Brunei
+100,BGR,Bulgária
+104,MMR,Mianmar
+108,BDI,Burundi
+112,BLR,Belarus
+116,KHM,Camboja
+120,CMR,Camarões
+124,CAN,Canadá
+132,CPV,Cabo Verde
+136,CYM,Ilhas Cayman
+140,CAF,República Centro-Africana
+144,LKA,Sri Lanka
+148,TCD,Chade
+152,CHL,Chile
+156,CHN,China
+158,TWN,Taiwan
+162,CXR,Ilha Christmas
+166,CCK,Ilhas Cocos
+170,COL,Colômbia
+174,COM,Comores
+178,COG,Congo
+180,COD,República Democrática do Congo
+184,COK,Ilhas Cook
+188,CRI,Costa Rica
+191,HRV,Croácia
+192,CUB,Cuba
+196,CYP,Chipre
+203,CZE,República Tcheca
+204,BEN,Benin
+208,DNK,Dinamarca
+212,DMA,Dominica
+214,DOM,República Dominicana
+218,ECU,Equador
+222,SLV,El Salvador
+226,GNQ,Guiné Equatorial
+231,ETH,Etiópia
+232,ERI,Eritreia
+233,EST,Estônia
+234,FRO,Ilhas Faroe
+238,FLK,Ilhas Malvinas (Falkland)
+239,SGS,Ilhas Geórgia do Sul e Sandwich do Sul
+242,FJI,Fiji
+246,FIN,Finlândia
+248,ALA,Ilhas Aland
+250,FRA,França
+254,GUF,Guiana Francesa
+258,PYF,Polinésia Francesa
+260,ATF,Terras Austrais Francesas
+262,DJI,Djibuti
+266,GAB,Gabão
+268,GEO,Geórgia
+270,GMB,Gâmbia
+275,PSE,Palestina
+276,DEU,Alemanha
+288,GHA,Gana
+292,GIB,Gibraltar
+296,KIR,Kiribati
+300,GRC,Grécia
+304,GRL,Groenlândia
+308,GRD,Granada
+312,GLP,Guadalupe
+316,GUM,Guam
+320,GTM,Guatemala
+324,GIN,Guiné
+328,GUY,Guiana
+332,HTI,Haiti
+334,HMD,Ilhas Heard e McDonald
+336,VAT,Vaticano
+340,HND,Honduras
+344,HKG,Hong Kong
+348,HUN,Hungria
+352,ISL,Islândia
+356,IND,Índia
+360,IDN,Indonésia
+364,IRN,Irã
+368,IRQ,Iraque
+372,IRL,Irlanda
+376,ISR,Israel
+380,ITA,Itália
+384,CIV,Costa do Marfim
+388,JAM,Jamaica
+392,JPN,Japão
+398,KAZ,Cazaquistão
+400,JOR,Jordânia
+404,KEN,Quênia
+408,PRK,Coreia do Norte
+410,KOR,Coreia do Sul
+414,KWT,Kuwait
+417,KGZ,Quirguistão
+418,LAO,Laos
+422,LBN,Líbano
+426,LSO,Lesoto
+428,LVA,Letônia
+430,LBR,Libéria
+434,LBY,Líbia
+438,LIE,Liechtenstein
+440,LTU,Lituânia
+442,LUX,Luxemburgo
+446,MAC,Macau
+450,MDG,Madagascar
+454,MWI,Malavi
+458,MYS,Malásia
+462,MDV,Maldivas
+466,MLI,Mali
+470,MLT,Malta
+474,MTQ,Martinica
+478,MRT,Mauritânia
+480,MUS,Maurício
+484,MEX,México
+492,MCO,Mônaco
+496,MNG,Mongólia
+498,MDA,Moldávia
+499,MNE,Montenegro
+500,MSR,Montserrat
+504,MAR,Marrocos
+508,MOZ,Moçambique
+512,OMN,Omã
+516,NAM,Namíbia
+520,NRU,Nauru
+524,NPL,Nepal
+528,NLD,Países Baixos
+531,CUW,Curaçao
+533,ABW,Aruba
+534,SXM,Sint Maarten
+535,BES,"Bonaire, Saint Eustatius e Saba"
+540,NCL,Nova Caledônia
+548,VUT,Vanuatu
+554,NZL,Nova Zelândia
+558,NIC,Nicarágua
+562,NER,Níger
+566,NGA,Nigéria
+570,NIU,Niue
+574,NFK,Ilha Norfolk
+578,NOR,Noruega
+580,MNP,Ilhas Marianas do Norte
+581,UMI,Ilhas Midway
+583,FSM,Micronésia
+584,MHL,Ilhas Marshall
+585,PLW,Palau
+586,PAK,Paquistão
+591,PAN,Panamá
+598,PNG,Papua Nova Guiné
+600,PRY,Paraguai
+604,PER,Peru
+608,PHL,Filipinas
+612,PCN,Pitcairn
+616,POL,Polônia
+620,PRT,Portugal
+624,GNB,Guiné-Bissau
+626,TLS,Timor-Leste
+630,PRI,Porto Rico
+634,QAT,Catar
+638,REU,Reunião
+642,ROU,Romênia
+643,RUS,Rússia
+646,RWA,Ruanda
+652,BLM,São Bartolomeu
+654,SHN,Santa Helena
+659,KNA,Saint Kitts e Nevis
+660,AIA,Anguilla
+662,LCA,Santa Lúcia
+666,SPM,São Pedro e Miquelon
+670,VCT,São Vicente e Granadinas
+674,SMR,San Marino
+678,STP,São Tomé e Príncipe
+682,SAU,Arábia Saudita
+686,SEN,Senegal
+688,SRB,Sérvia
+690,SYC,Seicheles
+694,SLE,Serra Leoa
+702,SGP,Singapura
+703,SVK,Eslováquia
+704,VNM,Vietnã
+705,SVN,Eslovênia
+706,SOM,Somália
+710,ZAF,África do Sul
+716,ZWE,Zimbábue
+724,ESP,Espanha
+728,SSD,Sudão do Sul
+729,SDN,Sudão
+732,ESH,Saara Ocidental
+740,SUR,Suriname
+744,SJM,Svalbard e Jan Mayen
+748,SWZ,Essuatíni
+752,SWE,Suécia
+756,CHE,Suíça
+760,SYR,Síria
+762,TJK,Tadjiquistão
+764,THA,Tailândia
+768,TGO,Togo
+772,TKL,Toquelau
+776,TON,Tonga
+780,TTO,Trinidad e Tobago
+784,ARE,Emirados Árabes Unidos
+788,TUN,Tunísia
+792,TUR,Turquia
+795,TKM,Turcomenistão
+796,TCA,Ilhas Turcas e Caicos
+798,TUV,Tuvalu
+800,UGA,Uganda
+804,UKR,Ucrânia
+807,MKD,Macedônia do Norte
+818,EGY,Egito
+826,GBR,Reino Unido
+831,GGY,Guernsey
+833,IMN,Ilha de Man
+834,TZA,Tanzânia
+840,USA,Estados Unidos
+850,VIR,Ilhas Virgens Americanas
+854,BFA,Burkina Faso
+858,URY,Uruguai
+860,UZB,Uzbequistão
+862,VEN,Venezuela
+876,WLF,Ilhas Wallis e Futuna
+882,WSM,Samoa
+887,YEM,Iêmen
+894,ZMB,Zâmbia
